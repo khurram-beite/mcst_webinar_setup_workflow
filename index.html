@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCST Webinar Setup — PrivacyTrust</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0e0e0e;
+    --paper: #f5f3ee;
+    --accent: #1a3a5c;
+    --gold: #b8860b;
+    --red: #c0392b;
+    --green: #1e6b4a;
+    --border: #d4cfc5;
+    --muted: #6b6459;
+    --code-bg: #1a1a1a;
+    --code-fg: #e8e2d5;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--accent);
+    color: #f5f3ee;
+    padding: 48px 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 50%;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: 80px;
+    width: 200px; height: 200px;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  .header-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(245,243,238,0.55);
+    margin-bottom: 12px;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.15;
+    max-width: 620px;
+    margin-bottom: 16px;
+  }
+  header p {
+    font-size: 14px;
+    color: rgba(245,243,238,0.7);
+    max-width: 540px;
+  }
+  .header-meta {
+    display: flex;
+    gap: 32px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+  .meta-item {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: rgba(245,243,238,0.5);
+    letter-spacing: 1px;
+  }
+  .meta-item span {
+    display: block;
+    font-size: 13px;
+    color: rgba(245,243,238,0.85);
+    font-family: 'IBM Plex Sans', sans-serif;
+    letter-spacing: 0;
+    margin-top: 2px;
+  }
+
+  /* PROGRESS BAR */
+  .progress-strip {
+    background: var(--accent);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding: 0 60px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .prog-step {
+    padding: 14px 20px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(245,243,238,0.4);
+    white-space: nowrap;
+    border-right: 1px solid rgba(255,255,255,0.07);
+    cursor: default;
+    transition: color 0.2s;
+  }
+  .prog-step:hover { color: rgba(245,243,238,0.75); }
+
+  /* LAYOUT */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 48px 80px;
+  }
+
+  /* PHASE DIVIDER */
+  .phase {
+    margin-top: 56px;
+  }
+  .phase-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 10px;
+    margin-bottom: 32px;
+  }
+  .phase-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .phase-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 600;
+  }
+  .phase-time {
+    margin-left: auto;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  /* STEP CARDS */
+  .step {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 0 24px;
+    margin-bottom: 28px;
+    position: relative;
+  }
+  .step::before {
+    content: '';
+    position: absolute;
+    left: 23px;
+    top: 48px;
+    bottom: -28px;
+    width: 1px;
+    background: var(--border);
+  }
+  .step:last-child::before { display: none; }
+
+  .step-num {
+    width: 48px;
+    height: 48px;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    flex-shrink: 0;
+    background: var(--paper);
+    position: relative;
+    z-index: 1;
+  }
+  .step-body {
+    padding-top: 10px;
+    padding-bottom: 24px;
+  }
+  .step-title {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .step-desc {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+
+  /* INSTRUCTION BLOCKS */
+  .instruction-block {
+    background: white;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    font-size: 14px;
+  }
+  .instruction-block .path {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+  }
+  .instruction-block ol, .instruction-block ul {
+    padding-left: 20px;
+  }
+  .instruction-block li {
+    margin-bottom: 5px;
+    font-size: 13.5px;
+  }
+  .instruction-block li strong {
+    font-weight: 500;
+  }
+
+  /* CODE / FIELD TABLES */
+  .field-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 12px 0;
+  }
+  .field-table th {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 14px;
+    text-align: left;
+    font-weight: 400;
+  }
+  .field-table td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .field-table tr:nth-child(even) td {
+    background: rgba(0,0,0,0.02);
+  }
+  .field-table td:first-child {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  /* INLINE CODE */
+  code {
+    font-family: 'IBM Plex Mono', monospace;
+    background: #e8e3db;
+    padding: 1px 6px;
+    border-radius: 2px;
+    font-size: 12px;
+    color: var(--accent);
+  }
+
+  /* CALLOUT BOXES */
+  .callout {
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 13.5px;
+    border-radius: 0;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .callout-icon { flex-shrink: 0; font-size: 16px; margin-top: 1px; }
+  .callout.warn {
+    background: #fef9ec;
+    border: 1px solid #e8d68a;
+    border-left: 3px solid var(--gold);
+  }
+  .callout.info {
+    background: #eef4fa;
+    border: 1px solid #b8d0e8;
+    border-left: 3px solid var(--accent);
+  }
+  .callout.check {
+    background: #eef8f3;
+    border: 1px solid #a8d5bc;
+    border-left: 3px solid var(--green);
+  }
+  .callout.critical {
+    background: #fdf0ef;
+    border: 1px solid #e8b0ab;
+    border-left: 3px solid var(--red);
+  }
+
+  /* CHECKLIST */
+  .checklist {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0;
+  }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 13.5px;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .check-box {
+    width: 16px; height: 16px;
+    border: 1.5px solid var(--muted);
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  /* SEQUENCE CARDS */
+  .sequence-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+  }
+  .seq-card {
+    border: 1px solid var(--border);
+    background: white;
+    padding: 18px;
+  }
+  .seq-card-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .seq-card-title {
+    font-weight: 500;
+    font-size: 14px;
+    margin-bottom: 12px;
+    color: var(--accent);
+  }
+  .seq-email {
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12.5px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .seq-email:last-child { border-bottom: none; }
+  .seq-email .timing {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* AUTOMATION FLOW */
+  .auto-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 12px 0;
+    position: relative;
+  }
+  .auto-flow::before {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 20px;
+    bottom: 20px;
+    width: 2px;
+    background: var(--border);
+  }
+  .auto-node {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 8px 0;
+    position: relative;
+  }
+  .auto-node-dot {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .dot-trigger { background: #1a3a5c; color: white; }
+  .dot-action { background: white; border: 2px solid var(--border); }
+  .dot-end { background: var(--green); color: white; }
+  .auto-node-label {
+    padding-top: 8px;
+  }
+  .auto-node-label strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .auto-node-label span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* PHASE SUMMARY BADGES */
+  .phase-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--border);
+  }
+  .badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border: 1px solid;
+  }
+  .badge-blue { border-color: var(--accent); color: var(--accent); }
+  .badge-green { border-color: var(--green); color: var(--green); }
+  .badge-gold { border-color: var(--gold); color: var(--gold); }
+
+  /* FINAL CHECKLIST SECTION */
+  .master-checklist {
+    margin-top: 60px;
+    border: 2px solid var(--ink);
+    padding: 36px 40px;
+  }
+  .master-checklist h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    margin-bottom: 6px;
+  }
+  .master-checklist p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 28px;
+  }
+  .check-section-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 20px 0 10px;
+  }
+  .check-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 32px;
+  }
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    padding: 5px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .cb { width: 14px; height: 14px; border: 1.5px solid var(--muted); flex-shrink: 0; }
+
+  /* PRINT */
+  @media print {
+    header { background: #1a3a5c !important; -webkit-print-color-adjust: exact; }
+    .progress-strip { display: none; }
+  }
+
+  @media (max-width: 640px) {
+    header { padding: 32px 24px; }
+    .container { padding: 0 24px 60px; }
+    .progress-strip { padding: 0 20px; }
+    header h1 { font-size: 26px; }
+    .check-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-tag">Internal Operations Guide — PrivacyTrust</div>
+  <h1>MCST Webinar Setup<br>FluentCRM × Microsoft Teams</h1>
+  <p>Exact steps to configure your WordPress site, FluentCRM Pro automation, Fluent Forms registration, and Microsoft Teams Webinar for the PDPA compliance campaign.</p>
+  <div class="header-meta">
+    <div class="meta-item">CAMPAIGN<span>MCST PDPA Webinar</span></div>
+    <div class="meta-item">OWNER<span>Khurram</span></div>
+    <div class="meta-item">PLATFORM<span>WordPress + FluentCRM Pro</span></div>
+    <div class="meta-item">WEBINAR<span>Microsoft Teams</span></div>
+  </div>
+</header>
+
+<div class="progress-strip">
+  <div class="prog-step">① Teams Setup</div>
+  <div class="prog-step">② Fluent Forms</div>
+  <div class="prog-step">③ FluentCRM Lists & Tags</div>
+  <div class="prog-step">④ Import Contacts</div>
+  <div class="prog-step">⑤ Email Sequences</div>
+  <div class="prog-step">⑥ Automations</div>
+  <div class="prog-step">⑦ Landing Page</div>
+  <div class="prog-step">⑧ Test</div>
+  <div class="prog-step">⑨ Post-Webinar</div>
+</div>
+
+<div class="container">
+
+  <!-- PHASE 1 -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num">Phase 01</div>
+      <div class="phase-title">Microsoft Teams Webinar</div>
+      <div class="phase-time">~15 min</div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-title">Create the Teams Webinar</div>
+        <div class="step-desc">Set up the event in Teams and get your join link before anything else — you need this link for every email template.</div>
+        <div class="instruction-block">
+          <div class="path">Microsoft Teams → Calendar → New Meeting → Webinar</div>
+          <ol>
+            <li>Open <strong>Microsoft Teams → Calendar</strong> (left sidebar)</li>
+            <li>Click <strong>+ New Meeting</strong> → select <strong>Webinar</strong></li>
+            <li>Set the webinar title: <code>Data Protection 101 for MCST: A Practical Compliance Roadmap</code></li>
+            <li>Set date and time (confirm with Bryan first)</li>
+            <li>Under <strong>Registration</strong> → set to <strong>"For org and guests"</strong> — we are NOT using Teams' built-in registration; this just allows guest access</li>
+            <li>Save and <strong>copy the Join link</strong> — paste it somewhere safe (Notion, Notepad). You will use this in every email.</li>
+          </ol>
+        </div>
+        <div class="callout warn">
+          <div class="callout-icon">⚠</div>
+          <div>Teams' own registration form is being bypassed. All registrations flow through Fluent Forms → FluentCRM. Share the Teams join link <em>only</em> via FluentCRM emails — not publicly.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <div class="step-title">Enable Recording</div>
+        <div class="step-desc">Confirm recording is enabled before the webinar day so it doesn't get missed.</div>
+        <div class="instruction-block">
+          <ol>
+            <li>In the Teams meeting settings → <strong>Meeting Options</strong></li>
+            <li>Set <strong>Record automatically</strong> to <strong>On</strong> (if available in your Teams plan)</li>
+            <li>Alternatively: on webinar day, click <strong>... More → Start Recording</strong> immediately when the session begins</li>
+            <li>After the webinar: Teams → Calendar → find the event → <strong>Recordings</strong> → Download</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-summary">
+      <div class="badge badge-blue">Join link copied</div>
+      <div class="badge badge-blue">Recording enabled</div>
+    </div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num">Phase 02</div>
+      <div class="phase-title">Fluent Forms — Registration Form</div>
+      <div class="phase-time">~20 min</div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-title">Build the Registration Form</div>
+        <div class="step-desc">This is the intake point. Five fields only — keep it short to maximise conversions.</div>
+        <div class="instruction-block">
+          <div class="path">WordPress Admin → Fluent Forms → Add New Form → Blank Form</div>
+          <ol>
+            <li>Name the form: <code>MCST Webinar Registration</code></li>
+            <li>Add the following fields in order:</li>
+          </ol>
+          <table class="field-table" style="margin-top:12px;">
+            <thead><tr><th>Field</th><th>Type</th><th>Required?</th><th>Placeholder Text</th></tr></thead>
+            <tbody>
+              <tr><td>Full Name</td><td>Name Field</td><td>Yes</td><td>Your full name</td></tr>
+              <tr><td>Email Address</td><td>Email</td><td>Yes</td><td>Work email address</td></tr>
+              <tr><td>Organisation / MCST Name</td><td>Text</td><td>Yes</td><td>e.g. MCST 1234 / Managing Agent name</td></tr>
+              <tr><td>Contact Number</td><td>Phone</td><td>No</td><td>+65 XXXX XXXX</td></tr>
+              <tr><td>How did you hear about us?</td><td>Dropdown</td><td>No</td><td>— see options below —</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:10px; font-size:12.5px; color:#6b6459;">Dropdown options: Managing Agent referral, LinkedIn, PrivacyTrust website, Email invitation, Other</p>
+          <ol start="3" style="margin-top:10px;">
+            <li>Submit button text: <code>Reserve My Spot</code></li>
+            <li>On success: show inline confirmation message — <em>"You're registered! Check your email for your join link."</em></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PHASE 3 -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num">Phase 03</div>
+      <div class="phase-title">FluentCRM — Lists, Tags & Contacts</div>
+      <div class="phase-time">~30 min</div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <div class="step-title">Create Lists</div>
+        <div class="step-desc">Lists segment your contact base. You need two for this campaign.</div>
+        <div class="instruction-block">
+          <div class="path">FluentCRM → Lists → Add New List</div>
+          <table class="field-table">
+            <thead><tr><th>List Name</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td>MCST Councils</td><td>All imported contacts from Bryan's MCST list</td></tr>
+              <tr><td>Webinar Registrants — MCST</td><td>Contacts who register via the website form</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <div class="step-title">Create Tags</div>
+        <div class="step-desc">Tags are the trigger mechanism for all automations. Create all five before connecting anything else.</div>
+        <div class="instruction-block">
+          <div class="path">FluentCRM → Tags → Add New Tag</div>
+          <table class="field-table">
+            <thead><tr><th>Tag Name</th><th>Applied When</th><th>Applied By</th></tr></thead>
+            <tbody>
+              <tr><td>Webinar - MCST Registered</td><td>Form submission</td><td>Fluent Forms (auto)</td></tr>
+              <tr><td>Webinar - MCST Attended</td><td>After webinar</td><td>Khurram (manual)</td></tr>
+              <tr><td>Webinar - MCST No Show</td><td>After webinar</td><td>Khurram (manual)</td></tr>
+              <tr><td>Webinar - MCST Assessment Requested</td><td>Booking confirmed</td><td>Manual / booking form</td></tr>
+              <tr><td>Webinar - MCST Qualified Lead</td><td>Shows package interest</td><td>Manual</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-body">
+        <div class="step-title">Import Bryan's MCST Contact List</div>
+        <div class="step-desc">Import first, then run outreach from inside FluentCRM.</div>
+        <div class="instruction-block">
+          <div class="path">FluentCRM → Contacts → Import → CSV Import</div>
+          <ol>
+            <li>Ask Bryan to export his MCST list as a CSV. Required columns: <code>First Name</code>, <code>Last Name</code>, <code>Email</code>, <code>Company</code>, <code>Phone</code></li>
+            <li>Upload the CSV</li>
+            <li>Map fields:<br>
+              <code>Name → First Name / Last Name</code><br>
+              <code>Email → Email</code><br>
+              <code>Organisation → Company</code><br>
+              <code>Phone → Phone</code>
+            </li>
+            <li>Assign to list: <strong>MCST Councils</strong></li>
+            <li>Apply tag on import: <code>Data Import - MCST</code> (create this tag too — helps you track import date)</li>
+            <li>Enable: <strong>Update if contact already exists</strong></li>
+            <li>Click Import and verify the contact count</li>
+          </ol>
+        </div>
+        <div class="callout warn">
+          <div class="callout-icon">⚠</div>
+          <div>Check for duplicate emails before importing. FluentCRM will merge on email address if "update existing" is enabled — but review the count before and after to confirm nothing was dropped.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">7</div>
+      <div class="step-body">
+        <div class="step-title">Connect Fluent Forms to FluentCRM</div>
+        <div class="step-desc">This is the link between form submission and automated tagging.</div>
+        <div class="instruction-block">
+          <div class="path">Fluent Forms → Your Form → Settings → Integrations → FluentCRM → Add New Feed</div>
+          <ol>
+            <li>Enable the FluentCRM feed</li>
+            <li>Map fields:<br>
+              <code>Full Name → First Name + Last Name</code><br>
+              <code>Email → Email</code><br>
+              <code>Organisation → Company</code><br>
+              <code>Contact Number → Phone</code>
+            </li>
+            <li>Add to list: <strong>Webinar Registrants — MCST</strong></li>
+            <li>Apply tag: <strong>Webinar - MCST Registered</strong></li>
+            <li>Enable: <strong>Update contact if already exists</strong></li>
+            <li>Save the feed and do a test submission (use your own email)</li>
+          </ol>
+        </div>
+        <div class="callout check">
+          <div class="callout-icon">✓</div>
+          <div>After saving: submit the form with a real email address. Verify the contact appears in FluentCRM with the correct list and tag applied before proceeding.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-summary">
+      <div class="badge badge-blue">2 lists created</div>
+      <div class="badge badge-blue">5 tags created</div>
+      <div class="badge badge-blue">Contacts imported</div>
+      <div class="badge badge-green">Form connected</div>
+    </div>
+  </div>
+
+  <!-- PHASE 4 -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num">Phase 04</div>
+      <div class="phase-title">FluentCRM — Email Sequences</div>
+      <div class="phase-time">~60 min</div>
+    </div>
+
+    <div class="callout info" style="margin-bottom:24px;">
+      <div class="callout-icon">ℹ</div>
+      <div>You need three separate sequences. Build them all before setting up automations — automations reference the sequence names. Keep the Teams join link and assessment booking link in a doc to paste in as you go.</div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">8</div>
+      <div class="step-body">
+        <div class="step-title">Create Sequence 1 — Pre-Webinar (4 emails)</div>
+        <div class="step-desc">Triggered when tag <code>Webinar - MCST Registered</code> is applied.</div>
+        <div class="instruction-block">
+          <div class="path">FluentCRM → Email Sequences → Add New → Name: "MCST Webinar — Pre-Webinar"</div>
+          <ol>
+            <li>Set trigger type: <strong>Tag Applied</strong> → Tag: <code>Webinar - MCST Registered</code></li>
+          </ol>
+        </div>
+
+        <div class="sequence-grid">
+          <div class="seq-card">
+            <div class="seq-card-label">Email 1</div>
+            <div class="seq-card-title">Confirmation & Welcome</div>
+            <div class="seq-email"><span>Subject: You're In — MCST PDPA Webinar Confirmed</span><span class="timing">Immediately</span></div>
+            <div style="font-size:12px; color:#6b6459; margin-top:8px;">Include: date, time, Teams join link, Add to Calendar button</div>
+          </div>
+          <div class="seq-card">
+            <div class="seq-card-label">Email 2</div>
+            <div class="seq-card-title">Value Reminder</div>
+            <div class="seq-email"><span>Subject: 3 Days to Go — What You Will Learn</span><span class="timing">–3 days</span></div>
+            <div style="font-size:12px; color:#6b6459; margin-top:8px;">Bullet recap of 4 key takeaways + join link repeated</div>
+          </div>
+          <div class="seq-card">
+            <div class="seq-card-label">Email 3</div>
+            <div class="seq-card-title">Day Before Reminder</div>
+            <div class="seq-email"><span>Subject: Tomorrow — Your MCST PDPA Webinar</span><span class="timing">–1 day</span></div>
+            <div style="font-size:12px; color:#6b6459; margin-top:8px;">Tips: join 5 min early, bring questions, invite fellow council member</div>
+          </div>
+          <div class="seq-card">
+            <div class="seq-card-label">Email 4</div>
+            <div class="seq-card-title">Day-Of Reminder</div>
+            <div class="seq-email"><span>Subject: Today at [Time] — Webinar Starts Today</span><span class="timing">Morning of (9am)</span></div>
+            <div style="font-size:12px; color:#6b6459; margin-top:8px;">Just the join link — short and direct</div>
+          </div>
+        </div>
+
+        <div class="callout warn" style="margin-top:14px;">
+          <div class="callout-icon">⚠</div>
+          <div>Emails 2, 3, and 4 are time-relative to the webinar date. In FluentCRM, you set these as "X days before a specific date." You'll need to set the webinar date in the sequence settings once confirmed with Bryan.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">9</div>
+      <div class="step-body">
+        <div class="step-title">Create Sequence 2 — Post-Webinar: Attended (3 emails)</div>
+        <div class="step-desc">Triggered when tag <code>Webinar - MCST Attended</code> is manually applied after the session.</div>
+        <div class="instruction-block">
+          <div class="path">FluentCRM → Email Sequences → Add New → Name: "MCST Webinar — Post Attended"</div>
+        </div>
+        <div class="sequence-grid">
+          <div class="seq-card">
+            <div class="seq-card-label">Email A1</div>
+            <div class="seq-card-title">Thank You + Recording</div>
+            <div class="seq-email"><span>Subject: Thank You — Here is Your Recording</span><span class="timing">+1 day</span></div>
+            <div style="font-size:12px; color:#6b6459; margin-top:8px;">YouTube recording link (placeholder until uploaded) + Assessment CTA</div>
+          </div>
+          <div class="seq-card">
+            <div class="seq-card-label">Email A2</div>
+            <div class="seq-card-title">Follow Up CTA</div>
+            <div class="seq-email"><span>Subject: Have You Had a Chance to Review the Recording?</span><span class="timing">+4 days</span></div>
+            <div style="font-size:12px; color:#6b6459; margin-top:8px;">Soft nudge to book free PDPA Quick Assessment</div>
+          </div>
+          <div class="seq-card">
+            <div class="seq-card-label">Email A3</div>
+            <div class="seq-card-title">Final Nudge</div>
+            <div class="seq-email"><span>Subject: Last Reminder — Free PDPA Assessment</span><span class="timing">+9 days</span></div>
+            <div style="font-size:12px; color:#6b6459; margin-top:8px;">Urgency angle: PDPC enforcement activity increasing</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">10</div>
+      <div class="step-body">
+        <div class="step-title">Create Sequence 3 — Post-Webinar: No Show (2 emails)</div>
+        <div class="step-desc">Triggered when tag <code>Webinar - MCST No Show</code> is manually applied.</div>
+        <div class="instruction-block">
+          <div class="path">FluentCRM → Email Sequences → Add New → Name: "MCST Webinar — Post No Show"</div>
+        </div>
+        <div class="sequence-grid">
+          <div class="seq-card">
+            <div class="seq-card-label">Email B1</div>
+            <div class="seq-card-title">Missed You + Recording</div>
+            <div class="seq-email"><span>Subject: We Missed You — Here is the Recording</span><span class="timing">+1 day</span></div>
+            <div style="font-size:12px; color:#6b6459; margin-top:8px;">Low pressure — "life gets busy." Recording link + assessment offer</div>
+          </div>
+          <div class="seq-card">
+            <div class="seq-card-label">Email B2</div>
+            <div class="seq-card-title">Final Follow Up</div>
+            <div class="seq-email"><span>Subject: Quick Follow Up — PDPA for [MCST Name]</span><span class="timing">+5 days</span></div>
+            <div style="font-size:12px; color:#6b6459; margin-top:8px;">Personalised subject, simple CTA to book assessment</div>
+          </div>
+        </div>
+
+        <div class="callout info" style="margin-top:14px;">
+          <div class="callout-icon">ℹ</div>
+          <div>Leave the YouTube link as <code>[Recording Link — Update After Webinar]</code> in A1 and B1 for now. You'll update both emails before the post-webinar sequences trigger.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-summary">
+      <div class="badge badge-green">Pre-webinar sequence (4 emails)</div>
+      <div class="badge badge-green">Post-attended sequence (3 emails)</div>
+      <div class="badge badge-green">Post-no-show sequence (2 emails)</div>
+    </div>
+  </div>
+
+  <!-- PHASE 5 -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num">Phase 05</div>
+      <div class="phase-title">FluentCRM — Automations</div>
+      <div class="phase-time">~30 min</div>
+    </div>
+
+    <div class="callout info" style="margin-bottom:24px;">
+      <div class="callout-icon">ℹ</div>
+      <div>Build all three automations in order. Each is a simple tag-trigger → enroll-in-sequence flow. The sequences must exist before you can reference them here.</div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">11</div>
+      <div class="step-body">
+        <div class="step-title">Automation 1 — Registration Confirmation</div>
+        <div class="instruction-block">
+          <div class="path">FluentCRM → Automations → Add New → Name: "MCST Webinar — Registration Confirmation"</div>
+        </div>
+        <div class="auto-flow">
+          <div class="auto-node">
+            <div class="auto-node-dot dot-trigger">⚡</div>
+            <div class="auto-node-label"><strong>Trigger: Tag Added</strong><span>Tag = Webinar - MCST Registered</span></div>
+          </div>
+          <div class="auto-node">
+            <div class="auto-node-dot dot-action">📋</div>
+            <div class="auto-node-label"><strong>Action: Add to List</strong><span>List = Webinar Registrants — MCST</span></div>
+          </div>
+          <div class="auto-node">
+            <div class="auto-node-dot dot-action">📧</div>
+            <div class="auto-node-label"><strong>Action: Enroll in Sequence</strong><span>MCST Webinar — Pre-Webinar (starts immediately with Email 1)</span></div>
+          </div>
+          <div class="auto-node">
+            <div class="auto-node-dot dot-end">✓</div>
+            <div class="auto-node-label"><strong>End</strong><span>Sequence handles all subsequent timing</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">12</div>
+      <div class="step-body">
+        <div class="step-title">Automation 2 — Post-Webinar: Attended</div>
+        <div class="instruction-block">
+          <div class="path">FluentCRM → Automations → Add New → Name: "MCST Webinar — Post Attended"</div>
+        </div>
+        <div class="auto-flow">
+          <div class="auto-node">
+            <div class="auto-node-dot dot-trigger">⚡</div>
+            <div class="auto-node-label"><strong>Trigger: Tag Added</strong><span>Tag = Webinar - MCST Attended</span></div>
+          </div>
+          <div class="auto-node">
+            <div class="auto-node-dot dot-action">🗑</div>
+            <div class="auto-node-label"><strong>Action: Remove Tag</strong><span>Tag = Webinar - MCST Registered (stops pre-webinar sequence)</span></div>
+          </div>
+          <div class="auto-node">
+            <div class="auto-node-dot dot-action">📧</div>
+            <div class="auto-node-label"><strong>Action: Enroll in Sequence</strong><span>MCST Webinar — Post Attended</span></div>
+          </div>
+          <div class="auto-node">
+            <div class="auto-node-dot dot-end">✓</div>
+            <div class="auto-node-label"><strong>End</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">13</div>
+      <div class="step-body">
+        <div class="step-title">Automation 3 — Post-Webinar: No Show</div>
+        <div class="instruction-block">
+          <div class="path">FluentCRM → Automations → Add New → Name: "MCST Webinar — Post No Show"</div>
+        </div>
+        <div class="auto-flow">
+          <div class="auto-node">
+            <div class="auto-node-dot dot-trigger">⚡</div>
+            <div class="auto-node-label"><strong>Trigger: Tag Added</strong><span>Tag = Webinar - MCST No Show</span></div>
+          </div>
+          <div class="auto-node">
+            <div class="auto-node-dot dot-action">🗑</div>
+            <div class="auto-node-label"><strong>Action: Remove Tag</strong><span>Tag = Webinar - MCST Registered</span></div>
+          </div>
+          <div class="auto-node">
+            <div class="auto-node-dot dot-action">📧</div>
+            <div class="auto-node-label"><strong>Action: Enroll in Sequence</strong><span>MCST Webinar — Post No Show</span></div>
+          </div>
+          <div class="auto-node">
+            <div class="auto-node-dot dot-end">✓</div>
+            <div class="auto-node-label"><strong>End</strong></div>
+          </div>
+        </div>
+        <div class="callout warn" style="margin-top:14px;">
+          <div class="callout-icon">⚠</div>
+          <div>Set all three automations to <strong>Active</strong> only after full testing is complete. Keep them in Draft while building.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-summary">
+      <div class="badge badge-green">Automation 1 — Registration</div>
+      <div class="badge badge-green">Automation 2 — Post Attended</div>
+      <div class="badge badge-green">Automation 3 — Post No Show</div>
+    </div>
+  </div>
+
+  <!-- PHASE 6 -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num">Phase 06</div>
+      <div class="phase-title">Landing Page (Elementor)</div>
+      <div class="phase-time">~45 min</div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">14</div>
+      <div class="step-body">
+        <div class="step-title">Build the Registration Landing Page</div>
+        <div class="step-desc">One focused page on privacytrust.sg — no navigation distractions. Every element drives to the form.</div>
+        <div class="instruction-block">
+          <div class="path">WordPress → Pages → Add New → Edit with Elementor</div>
+          <ol>
+            <li><strong>Section 1 — Hero:</strong> Webinar title, date/time badge, one-line value prop (e.g., "Learn your PDPA obligations in 60 minutes — before PDPC finds the gaps first")</li>
+            <li><strong>Section 2 — What You'll Learn:</strong> 4 bullet points from the content outline (PDPA liability, common gaps, 4-step roadmap, enforcement cases)</li>
+            <li><strong>Section 3 — Speaker:</strong> Bryan Lu photo, title, 2-sentence bio</li>
+            <li><strong>Section 4 — Registration Form:</strong> Embed the Fluent Form widget — Fluent Forms shortcode or Elementor Fluent Forms widget</li>
+            <li><strong>Section 5 — Trust Signals:</strong> PDPC enforcement case references (MCST 4599, 3593, 4375), PrivacyTrust credentials</li>
+          </ol>
+        </div>
+        <div class="callout info">
+          <div class="callout-icon">ℹ</div>
+          <div>Page URL suggestion: <code>privacytrust.sg/mcst-webinar</code> — clean, shareable, easy to reference in MA partner WhatsApp messages.</div>
+        </div>
+        <div class="callout warn">
+          <div class="callout-icon">⚠</div>
+          <div>QA on mobile (375px) and tablet (768px) before sharing with Bryan. The form must be fully usable on mobile — most MCST council members will open it on their phones.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-summary">
+      <div class="badge badge-blue">Landing page live</div>
+      <div class="badge badge-blue">Form embedded</div>
+      <div class="badge badge-blue">Mobile QA done</div>
+    </div>
+  </div>
+
+  <!-- PHASE 7 -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num">Phase 07</div>
+      <div class="phase-title">Full End-to-End Test</div>
+      <div class="phase-time">~30 min</div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">15</div>
+      <div class="step-body">
+        <div class="step-title">Run a Complete Test Flow</div>
+        <div class="step-desc">Use a real email address (your own, or a test Gmail). Do not skip this — one broken link in the confirmation email means registrants won't have the join link.</div>
+        <div class="instruction-block">
+          <ol>
+            <li>Go to the live registration page and submit the form with a real email address</li>
+            <li>Check FluentCRM → Contacts — confirm contact appears with:<br>
+              ✓ List: <code>Webinar Registrants — MCST</code><br>
+              ✓ Tag: <code>Webinar - MCST Registered</code>
+            </li>
+            <li>Check your email — confirm Email 1 (Confirmation) arrives within 2 minutes</li>
+            <li>Verify all links in Email 1 work: Teams join link, Add to Calendar</li>
+            <li>Confirm the pre-webinar sequence is queued (check FluentCRM → Sequences → contacts enrolled)</li>
+            <li>Manually apply tag <code>Webinar - MCST Attended</code> to the test contact — confirm Automation 2 fires and Post-Attended sequence enrols</li>
+            <li>Check Email A1 arrives (or is queued for +1 day)</li>
+            <li>Repeat steps 6–7 for <code>Webinar - MCST No Show</code> tag on a second test contact</li>
+            <li>Forward test emails to Bryan for review and sign-off</li>
+          </ol>
+        </div>
+        <div class="callout critical">
+          <div class="callout-icon">✕</div>
+          <div><strong>Do not activate automations or go live with the landing page until steps 1–9 above all pass.</strong> A misconfigured automation could send no-show emails to attendees or vice versa.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 8 -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num">Phase 08</div>
+      <div class="phase-title">Post-Webinar Actions</div>
+      <div class="phase-time">Day after</div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">16</div>
+      <div class="step-body">
+        <div class="step-title">Tag Attendees & No-Shows in FluentCRM</div>
+        <div class="step-desc">This single step triggers all post-webinar automation. Do it the same day as the webinar.</div>
+        <div class="instruction-block">
+          <ol>
+            <li>Download the Teams Webinar attendee report: <strong>Teams → Calendar → Webinar → Attendance</strong></li>
+            <li>Cross-reference with FluentCRM contacts (registered list)</li>
+            <li>For attendees: select contacts → <strong>Bulk Apply Tag → Webinar - MCST Attended</strong></li>
+            <li>For no-shows: select remaining registered contacts → <strong>Bulk Apply Tag → Webinar - MCST No Show</strong></li>
+            <li>Automation 2 and 3 will fire automatically</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">17</div>
+      <div class="step-body">
+        <div class="step-title">Upload Recording to YouTube & Update Email Links</div>
+        <div class="step-desc">The post-webinar email sequences reference the YouTube link — update before sequences send.</div>
+        <div class="instruction-block">
+          <ol>
+            <li>Download recording from Teams → trim with Microsoft Clipchamp (remove dead air at start/end)</li>
+            <li>Upload to YouTube — title: <code>Data Protection 101 for MCST: A Practical Compliance Roadmap | PrivacyTrust Webinar</code></li>
+            <li>Set to <strong>Public</strong>, add to <strong>Webinars & Events</strong> playlist, enable auto-captions</li>
+            <li>Copy the YouTube URL</li>
+            <li>Go to FluentCRM → Sequences → <strong>Post Attended</strong> → Edit Email A1 → replace <code>[Recording Link]</code> placeholder</li>
+            <li>Repeat for <strong>Post No Show</strong> → Email B1</li>
+            <li>Save both</li>
+          </ol>
+        </div>
+        <div class="callout critical">
+          <div class="callout-icon">✕</div>
+          <div>Update the YouTube links in FluentCRM <strong>before</strong> applying the Attended/No Show tags — once tags are applied, sequences start firing. If the link is still a placeholder, every email goes out broken.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-summary">
+      <div class="badge badge-gold">Recording trimmed & uploaded</div>
+      <div class="badge badge-gold">Email links updated</div>
+      <div class="badge badge-gold">Sequences firing</div>
+    </div>
+  </div>
+
+  <!-- MASTER CHECKLIST -->
+  <div class="master-checklist">
+    <h2>Go-Live Master Checklist</h2>
+    <p>Print and check off before the landing page goes public. Every item must be complete.</p>
+
+    <div class="check-section-title">Teams</div>
+    <div class="check-grid">
+      <div class="check-item"><div class="cb"></div>Webinar created in Teams</div>
+      <div class="check-item"><div class="cb"></div>Join link copied and saved</div>
+      <div class="check-item"><div class="cb"></div>Recording enabled</div>
+      <div class="check-item"><div class="cb"></div>Date/time confirmed with Bryan</div>
+    </div>
+
+    <div class="check-section-title">Fluent Forms</div>
+    <div class="check-grid">
+      <div class="check-item"><div class="cb"></div>Registration form built (5 fields)</div>
+      <div class="check-item"><div class="cb"></div>FluentCRM feed connected and tested</div>
+      <div class="check-item"><div class="cb"></div>Form submits and tags contact correctly</div>
+      <div class="check-item"><div class="cb"></div>Thank-you message shows on submission</div>
+    </div>
+
+    <div class="check-section-title">FluentCRM</div>
+    <div class="check-grid">
+      <div class="check-item"><div class="cb"></div>2 lists created</div>
+      <div class="check-item"><div class="cb"></div>5 tags created</div>
+      <div class="check-item"><div class="cb"></div>MCST contacts imported from Bryan's list</div>
+      <div class="check-item"><div class="cb"></div>Pre-webinar sequence (4 emails) built</div>
+      <div class="check-item"><div class="cb"></div>Post-attended sequence (3 emails) built</div>
+      <div class="check-item"><div class="cb"></div>Post-no-show sequence (2 emails) built</div>
+      <div class="check-item"><div class="cb"></div>Automation 1 — Registration active</div>
+      <div class="check-item"><div class="cb"></div>Automation 2 — Attended active</div>
+      <div class="check-item"><div class="cb"></div>Automation 3 — No Show active</div>
+    </div>
+
+    <div class="check-section-title">Landing Page</div>
+    <div class="check-grid">
+      <div class="check-item"><div class="cb"></div>Page built in Elementor</div>
+      <div class="check-item"><div class="cb"></div>Form embedded and working</div>
+      <div class="check-item"><div class="cb"></div>Mobile QA (375px) done</div>
+      <div class="check-item"><div class="cb"></div>Bryan reviewed and approved</div>
+    </div>
+
+    <div class="check-section-title">Full Test</div>
+    <div class="check-grid">
+      <div class="check-item"><div class="cb"></div>Test registration submitted</div>
+      <div class="check-item"><div class="cb"></div>Confirmation email received</div>
+      <div class="check-item"><div class="cb"></div>Teams join link works in email</div>
+      <div class="check-item"><div class="cb"></div>All sequences triggered correctly</div>
+      <div class="check-item"><div class="cb"></div>Bryan sign-off on test emails</div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
